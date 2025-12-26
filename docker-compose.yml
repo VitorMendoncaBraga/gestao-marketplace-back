@@ -1,0 +1,32 @@
+services:
+  pg_gestaomarketplace:
+    image: bitnami/postgresql:latest
+    container_name: postgres_gestaomarketplace
+    ports:
+      - '5482:5432'
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=gestaomarketplace
+    volumes:
+      - pg_data:/bitnami/postgresql
+    restart: unless-stopped
+
+  pg_gestaomarketplace_test:
+    image: bitnami/postgresql:latest
+    container_name: postgres_gestaomarketplace_test # 1. Nome ÚNICO
+    ports:
+      - '5483:5432' # 2. Porta Externa ÚNICA (diferente da 5482)
+    environment:
+      - POSTGRES_USER=docker
+      - POSTGRES_PASSWORD=docker
+      - POSTGRES_DB=gestaomarketplace_test
+    # 3. SEM VOLUME persistente (ou use tmpfs para velocidade)
+    # Não queremos que dados de teste fiquem salvos para sempre.
+    # Se quiser persistir, crie um volume novo (ex: pg_data_test).
+    tmpfs:
+      - /bitnami/postgresql 
+    restart: unless-stopped
+
+volumes:
+  pg_data:

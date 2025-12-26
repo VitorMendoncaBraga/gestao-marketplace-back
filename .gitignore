@@ -1,0 +1,4 @@
+node_modules
+.env
+# manter a pasta, mas vazia
+!uploads/.gitkeep
